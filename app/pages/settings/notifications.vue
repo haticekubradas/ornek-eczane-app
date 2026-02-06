@@ -4,42 +4,54 @@ const state = reactive<{ [key: string]: boolean }>({
   desktop: false,
   product_updates: true,
   weekly_digest: false,
-  important_updates: true
-})
+  important_updates: true,
+});
 
-const sections = [{
-  title: 'Notification channels',
-  description: 'Where can we notify you?',
-  fields: [{
-    name: 'email',
-    label: 'Email',
-    description: 'Receive a daily email digest.'
-  }, {
-    name: 'desktop',
-    label: 'Desktop',
-    description: 'Receive desktop notifications.'
-  }]
-}, {
-  title: 'Account updates',
-  description: 'Receive updates about Nuxt UI.',
-  fields: [{
-    name: 'weekly_digest',
-    label: 'Weekly digest',
-    description: 'Receive a weekly digest of news.'
-  }, {
-    name: 'product_updates',
-    label: 'Product updates',
-    description: 'Receive a monthly email with all new features and updates.'
-  }, {
-    name: 'important_updates',
-    label: 'Important updates',
-    description: 'Receive emails about important updates like security fixes, maintenance, etc.'
-  }]
-}]
+const sections = [
+  {
+    title: "Bildirim Tercihleri",
+    description: "Bildirimleri nerede almak istersiniz?",
+    fields: [
+      {
+        name: "email",
+        label: "Email",
+        description: "Günlük bir e-posta özeti alın.",
+      },
+      {
+        name: "desktop",
+        label: "Masaüstü",
+        description: "Masaüstü bildirimleri alın.",
+      },
+    ],
+  },
+  {
+    title: "Hesap Güncellemeleri",
+    description: "Nuxt UI hakkında güncellemeler alın.",
+    fields: [
+      {
+        name: "weekly_digest",
+        label: "Haftalık özet",
+        description: "Haftalık bir haber özeti alın.",
+      },
+      {
+        name: "product_updates",
+        label: "Ürün güncellemeleri",
+        description:
+          "Tüm yeni özellikler ve güncellemeler hakkında bilgi içeren aylık e-postayı alın.",
+      },
+      {
+        name: "important_updates",
+        label: "Önemli güncellemeler",
+        description:
+          "Güvenlik düzeltmeleri, bakım gibi önemli güncellemeler hakkında e-posta alın.",
+      },
+    ],
+  },
+];
 
 async function onChange() {
   // Do something with data
-  console.log(state)
+  console.log(state);
 }
 </script>
 
@@ -61,10 +73,7 @@ async function onChange() {
         :description="field.description"
         class="flex items-center justify-between not-last:pb-4 gap-2"
       >
-        <USwitch
-          v-model="state[field.name]"
-          @update:model-value="onChange"
-        />
+        <USwitch v-model="state[field.name]" @update:model-value="onChange" />
       </UFormField>
     </UPageCard>
   </div>
